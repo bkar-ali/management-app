@@ -12,6 +12,8 @@
     "resolveJsonModule": true,
     "target": "esnext",
     "types": ["node"],
+    // Explicit so builds that use a temporary config (Vercel) still find them.
+    "typeRoots": ["./node_modules/@types"],
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
