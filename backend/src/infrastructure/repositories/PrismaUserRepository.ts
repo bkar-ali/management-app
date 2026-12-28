@@ -31,6 +31,7 @@ export class PrismaUserRepository implements UserRepository {
   async findUserForLogin(email: string): Promise<LoginUser | null> {
     const user = await prisma.user.findUnique({
       where: { email },
+      omit: { password: false },
     });
     if (!user) return null;
     return {

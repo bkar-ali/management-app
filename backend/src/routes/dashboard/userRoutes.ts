@@ -7,7 +7,7 @@ import { verifyToken } from "../../middleware/verifyToken.js";
 
 const userRouter = express.Router();
 
-userRouter.get("/", getUsers);
+userRouter.get("/", verifyToken, getUsers);
 userRouter.get("/profile", verifyToken, getUser);
 
 export default userRouter;

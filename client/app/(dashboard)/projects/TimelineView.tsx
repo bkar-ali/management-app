@@ -232,19 +232,19 @@ const TimelineView = ({ id }: Props) => {
           <option value="all" className="bg-mainBackground">
             All Priorities
           </option>
-          <option value="Low " className="bg-mainBackground">
+          <option value="Low" className="bg-mainBackground">
             Low
           </option>
-          <option value="Medium " className="bg-mainBackground">
+          <option value="Medium" className="bg-mainBackground">
             Medium
           </option>
-          <option value="High " className="bg-mainBackground">
+          <option value="High" className="bg-mainBackground">
             High
           </option>
-          <option value="Urgent " className="bg-mainBackground">
+          <option value="Urgent" className="bg-mainBackground">
             Urgent
           </option>
-          <option value="Backlog " className="bg-mainBackground">
+          <option value="Backlog" className="bg-mainBackground">
             Backlog
           </option>
         </select>

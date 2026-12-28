@@ -81,8 +81,8 @@ const Page = () => {
         <form onSubmit={handleSubmit(onsubmit)}>
           <Input
             icon={IoMdPerson}
-            type="text"
-            placeholder="Full Name"
+            type="email"
+            placeholder="Email Address"
             {...register("email")}
             error={errors.email?.message}
             // value={"alice@example.com"}

@@ -7,7 +7,6 @@ type ForgetPasswordResult =
       success: true;
       type: "SUCCESS";
       message: string;
-      code: string;
     }
   | {
       success: false;
@@ -48,7 +47,6 @@ export class ForgetPassword {
       success: true,
       type: "SUCCESS",
       message: "Password reset email sent successfully",
-      code: resetPasswordToken,
     };
   }
 }

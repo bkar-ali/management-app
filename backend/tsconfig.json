@@ -49,5 +49,6 @@
     "src/**/*",
     "src/data/**/*.json",
     "prisma/**/*"
-  ]
+  ],
+  "exclude": ["node_modules", "dist", "src/controllers/auth/OldVersion.ts"]
 }

@@ -5,10 +5,12 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "rimraf dist && npx tsc",
+    "postinstall": "prisma generate",
+    "build": "prisma generate && rimraf dist && tsc",
     "start": "node dist/server.js",
     "dev": "tsx watch server.ts",
-    "seed": "tsx prisma/seed.ts"
+    "seed": "tsx prisma/seed.ts",
+    "fix-ids": "tsx prisma/fixIds.ts"
   },
   "keywords": [],
   "author": "",
@@ -37,6 +39,7 @@
     "crypto-js": "^4.2.0",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.6",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.11.0",

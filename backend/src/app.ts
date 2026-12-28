@@ -26,6 +26,9 @@ import { prisma } from "../prisma/prisma.js";
 
 const app = express();
 
+// The host runs behind one proxy; needed for correct client IPs.
+app.set("trust proxy", 1);
+
 // const connectionString = `${process.env.DATABASE_URL}`;
 // const adapter = new PrismaPg({ connectionString });
 // const prisma = new PrismaClient({ adapter });
@@ -59,13 +62,9 @@ app.get("/health/db", async (_req, res) => {
     await prisma.$queryRaw`SELECT 1`;
     const count = await prisma.project.count();
     res.json({ db: "ok", projects: count });
-  } catch (error: any) {
+  } catch (error) {
     console.error("DB health check failed:", error);
-    res.status(500).json({
-      db: "failed",
-      code: error?.code,
-      message: error?.message,
-    });
+    res.status(500).json({ db: "failed" });
   }
 });
 

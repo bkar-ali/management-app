@@ -45,9 +45,9 @@ const Page = () => {
   });
   const onSubmit = async (data: FormData) => {
     try {
-      const { message, code } = await forgetPassword(data).unwrap();
+      const { message } = await forgetPassword(data).unwrap();
       toast.info(message);
-      sessionStorage.setItem("resetPasswordCode", code);
+      sessionStorage.setItem("resetPasswordRequested", "true");
       router.replace("/verify-reset-password");
       reset();
     } catch (error) {

@@ -44,7 +44,7 @@ const ResetPassword = () => {
 
   useEffect(() => {
     if (!sessionStorage.getItem("resetPasswordCode")) {
-      router.replace("/forgotPassword");
+      router.replace("/forgetPassword");
     }
   }, [router]);
 
@@ -66,7 +66,7 @@ const ResetPassword = () => {
     const code = sessionStorage.getItem("resetPasswordCode");
     if (!code) {
       toast.error("Reset session expired. Please request a new code.");
-      router.replace("/forgotPassword");
+      router.replace("/forgetPassword");
       return;
     }
 
@@ -76,6 +76,7 @@ const ResetPassword = () => {
         newPassword: data.password,
       }).unwrap();
       sessionStorage.removeItem("resetPasswordCode");
+      sessionStorage.removeItem("resetPasswordRequested");
       router.replace("/login");
       reset();
     } catch (error) {

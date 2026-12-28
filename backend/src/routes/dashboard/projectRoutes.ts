@@ -10,8 +10,8 @@ import { verifyToken } from "../../middleware/verifyToken.js";
 const projectRouter = express.Router();
 
 projectRouter.get("/getProjectsByUserId", verifyToken, getProjectsByUserId);
-projectRouter.get("/", getProjects);
-projectRouter.get("/:projectId", getProjectById);
-projectRouter.post("/", createProject);
+projectRouter.get("/", verifyToken, getProjects);
+projectRouter.get("/:projectId", verifyToken, getProjectById);
+projectRouter.post("/", verifyToken, createProject);
 
 export default projectRouter;

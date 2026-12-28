@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { codeSchema } from "../../validators/auth/codeSchemas.js";
 
 import { PrismaUserRepository } from "../../infrastructure/repositories/PrismaUserRepository.js";
 import { ResendEmailService } from "../../infrastructure/services/ResendEmailService.js";
@@ -17,7 +18,14 @@ const verifyEmail2 = new VerifyEmail(
   emailService,
 );
 export const verifyEmail = async (req: Request, res: Response) => {
-  const { code } = req.body;
+  const validationResult = codeSchema.safeParse(req.body);
+  if (!validationResult.success) {
+    return res.status(400).json({
+      success: false,
+      message: validationResult.error.issues[0]?.message ?? "Invalid request",
+    });
+  }
+  const { code } = validationResult.data;
 
   const result = await verifyEmail2.execute({ code });
 

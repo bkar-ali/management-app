@@ -131,7 +131,6 @@ export interface LogoutResponse {
 export interface ForgetPasswordRes {
   success: boolean;
   message: string;
-  code: string;
 }
 export interface ForgetPasswordReq {
   email: string;

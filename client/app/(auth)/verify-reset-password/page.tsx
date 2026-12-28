@@ -18,8 +18,8 @@ const VerifyEmail = () => {
   const isComplete = code.every((d) => d !== "");
 
   useEffect(() => {
-    if (!sessionStorage.getItem("resetPasswordCode")) {
-      router.replace("/forgotPassword");
+    if (!sessionStorage.getItem("resetPasswordRequested")) {
+      router.replace("/forgetPassword");
     }
   }, [router]);
 
@@ -77,6 +77,7 @@ const VerifyEmail = () => {
     const verificationCode = code.join("");
     try {
       await verifyResetPass({ code: verificationCode }).unwrap();
+      sessionStorage.setItem("resetPasswordCode", verificationCode);
       router.replace("/resetPassword");
     } catch (error) {
       console.log(error);
@@ -98,20 +99,6 @@ const VerifyEmail = () => {
       resetPasswordCodeSubmit();
     }
   }, [code, resetPasswordCodeSubmit]);
-
-  useEffect(() => {
-    if (process.env.NODE_ENV === "production") return;
-    const timer = setTimeout(() => {
-      toast(`${sessionStorage.getItem("resetPasswordCode")}!`, {
-        cancel: {
-          label: "Close",
-          onClick: () => console.log("Canceled"),
-        },
-      });
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <motion.div
@@ -167,7 +154,7 @@ const VerifyEmail = () => {
           Didn&apos;t receive it?{" "}
           <span
             className="ml-1 flex justify-center text-[14px] text-primary hover:text-purple-600 duration-300 tracking-wider hover:underline cursor-pointer"
-            onClick={() => router.replace("/forgotPassword")}
+            onClick={() => router.replace("/forgetPassword")}
           >
             Send Again
           </span>

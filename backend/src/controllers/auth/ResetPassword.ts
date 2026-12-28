@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { resetPasswordSchema } from "../../validators/auth/codeSchemas.js";
 import { ResetPassword } from "../../application/use-cases/auth/ResetPassword.js";
 import {
   userRepository,
@@ -13,7 +14,14 @@ const resetPasswordUseCase = new ResetPassword(
 );
 
 export const resetPassword = async (req: Request, res: Response) => {
-  const { code, newPassword } = req.body;
+  const validationResult = resetPasswordSchema.safeParse(req.body);
+  if (!validationResult.success) {
+    return res.status(400).json({
+      success: false,
+      message: validationResult.error.issues[0]?.message ?? "Invalid request",
+    });
+  }
+  const { code, newPassword } = validationResult.data;
   const result = await resetPasswordUseCase.execute({
     code,
     newPassword,

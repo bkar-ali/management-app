@@ -6,6 +6,8 @@ app.listen(port, "0.0.0.0", () => {
   console.log(`Example app listening on port ${port} 🚀`);
 });
 
+export default app;
+
 // import app from "./src/app.js";
 // import { env } from "./src/config/env.js";
 

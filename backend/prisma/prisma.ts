@@ -11,4 +11,17 @@ try {
   console.error("DATABASE_URL is not a valid URL");
 }
 const adapter = new PrismaPg({ connectionString });
-export const prisma = new PrismaClient({ adapter });
+// Never return secrets by default. Code that needs one must opt in,
+// e.g. findUserForLogin uses omit: { password: false }.
+export const prisma = new PrismaClient({
+  adapter,
+  omit: {
+    user: {
+      password: true,
+      emailVerificationToken: true,
+      emailVerificationExpires: true,
+      resetPasswordToken: true,
+      resetPasswordExpiresAt: true,
+    },
+  },
+});

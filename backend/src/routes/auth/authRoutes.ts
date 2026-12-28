@@ -1,11 +1,6 @@
 import express from "express";
-import {
-  // checkAuth,
-  // forgetPassword,
-  resetPassword,
-  // verifyResetPasswordCode,
-} from "../../controllers/auth/SignupController.js";
-
+import { resetPassword } from "../../controllers/auth/ResetPassword.js";
+import { authRateLimit } from "../../middleware/authRateLimit.js";
 import { verifyToken } from "../../middleware/verifyToken.js";
 
 import { signup } from "../../controllers/auth/Signup.js";
@@ -19,11 +14,11 @@ const authRouter = express.Router();
 
 authRouter.post("/signup", signup);
 authRouter.post("/login", login);
-authRouter.post("/verify-email", verifyEmail);
+authRouter.post("/verify-email", authRateLimit, verifyEmail);
 authRouter.post("/logout", logout);
 authRouter.get("/checkAuth", verifyToken, getCurrentUserController);
-authRouter.post("/forgetPassword", forgetPassword);
-authRouter.post("/verify-reset-password", verifyResetPasswordCode);
-authRouter.post("/resetPassword", resetPassword);
+authRouter.post("/forgetPassword", authRateLimit, forgetPassword);
+authRouter.post("/verify-reset-password", authRateLimit, verifyResetPasswordCode);
+authRouter.post("/resetPassword", authRateLimit, resetPassword);
 
 export default authRouter;

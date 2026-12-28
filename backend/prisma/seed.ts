@@ -3,6 +3,7 @@
 import { PrismaClient } from "../src/generated/prisma/client.js";
 import { PrismaPg } from "@prisma/adapter-pg";
 import dotenv from "dotenv";
+import { resetSequences } from "./resetSequences.js";
 import fs from "fs";
 import bcrypt from "bcrypt";
 
@@ -88,6 +89,8 @@ async function main() {
       `Seeded ${successCount}/${jsonData.length} records for ${modelName}`,
     );
   }
+
+  await resetSequences(prisma);
 }
 
 main()

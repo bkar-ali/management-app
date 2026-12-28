@@ -1,4 +1,5 @@
 import express from "express";
+import { verifyToken } from "../../middleware/verifyToken.js";
 import {
   createTask,
   gettasks,
@@ -7,6 +8,8 @@ import {
 } from "../../controllers/dashboard/taskController.js";
 
 const taskRouter = express.Router();
+
+taskRouter.use(verifyToken);
 
 taskRouter.get("/", gettasks);
 taskRouter.post("/", createTask);
