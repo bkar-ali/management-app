@@ -154,7 +154,7 @@ export interface ResetPasswordReq {
 export const api = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_API_URL,
+    baseUrl: process.env.API_BASE_URL,
     credentials: "include", // Include credentials (cookies) in requests
   }),
   tagTypes: ["Project", "Task", "User", "Team", "Auth"],
